@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PAI_Keren: Jelajah Cahaya Munakahat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--paper:#f4fbf7;--ink:#102a22;--soft:#3e6658;--wood:#18457a;--wood2:#0d2b52;--gold:#3b82f6;--ok:#1f9d55;--bad:#d64545;--teal:#0f9b8e;--teal2:#096b61}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#132922;--ink:#eaf7f0;--soft:#9cc4b4}}
+:root[data-theme=dark]{--paper:#132922;--ink:#eaf7f0;--soft:#9cc4b4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#52d18a 0%,#2eb872 34%,#1b8550 70%,#0f5733 100%) fixed;color:#fff;font:500 15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+h1,h2,h3,.f{font-family:Fredoka,'Trebuchet MS',sans-serif;margin:0}
+.hidden{display:none!important}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;background:linear-gradient(#136f5c,#0b4d40);border-bottom:4px solid #38bdf8}
+.brand{display:flex;gap:10px;align-items:center;cursor:pointer}.brand h1{font-size:22px;color:#fff;text-shadow:0 2px 0 #07332a}.brand small{display:block;font-size:11px;color:#ccf7ea}
+.nav{display:flex;gap:6px;flex-wrap:wrap}.nav button{background:#0b3b69;color:#fff;border:1px solid #7dd3fc;border-radius:10px;padding:4px 11px 4px 4px;font:700 12px inherit;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:6px;transition:transform .15s,background .15s}
+.nav button:hover{transform:translateY(-2px);background:#15538f}
+.nav .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;box-shadow:inset 0 -2px 0 rgba(0,0,0,.22),0 1px 2px rgba(0,0,0,.3)}
+main{max-width:1040px;margin:0 auto;padding:16px 12px 40px}
+.wood{background:linear-gradient(160deg,var(--wood),var(--wood2));border:3px solid #4da6ff;border-radius:20px;box-shadow:0 10px 24px rgba(0,0,0,.4),inset 0 2px 3px rgba(255,255,255,.22);padding:18px}
+.paper{background:var(--paper);color:var(--ink);border:3px solid #2b6cb0;border-radius:14px;padding:14px}
+.btn{font:700 16px Fredoka,sans-serif;color:#ffffff;background:linear-gradient(#2563eb,#173f8a);border:2px solid #0b224d;border-radius:14px;padding:11px 20px;box-shadow:0 4px 0 #0b224d;cursor:pointer;transition:.15s}
+.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.1)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0b224d}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.g{background:linear-gradient(#34d399,#15803d);color:#ffffff;border-color:#09421e;box-shadow:0 4px 0 #09421e}
+label{display:block;font-size:13px;color:#dbeafe;margin:10px 0 4px}
+input{width:100%;padding:11px 13px;border-radius:10px;border:2px solid #2b6cb0;background:#f8fcff;color:#102a22;font:700 15px inherit;font-family:inherit;-webkit-user-select:text;user-select:text}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800}
+.stars{letter-spacing:2px;color:#fbbf24}
+
+/* Login Card */
+.lg{max-width:760px;margin:0 auto}
+.lgi{position:relative;border-radius:22px 22px 0 0;overflow:hidden;border:4px solid #38bdf8;border-bottom:0;line-height:0;background:linear-gradient(135deg,#0d2b52,#166534);box-shadow:0 12px 28px rgba(5,45,30,.4)}
+.lgi svg{width:100%;height:auto;display:block}
+.lgt{position:absolute;top:0;left:0;right:0;padding:14px 12% 24px;text-align:center;line-height:1.15;color:#fff;background:linear-gradient(rgba(10,34,68,.75),transparent)}
+.lgt small{display:block;font-size:clamp(10px,1.8vw,13px);font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.lgt h2{font-size:clamp(26px,6.5vw,48px);color:#bae6fd;text-shadow:0 3px 0 #0d2b52,0 5px 10px rgba(0,0,0,.5)}
+.lgt span{font:700 clamp(12px,2.5vw,18px) Fredoka,sans-serif;text-shadow:0 2px 4px rgba(0,0,0,.6)}
+.lgc{background:linear-gradient(#f2fbf6,#d9f2e6);border:4px solid #38bdf8;border-top:0;border-radius:0 0 22px 22px;padding:18px 18px 20px;color:#102a22;box-shadow:0 12px 28px rgba(5,45,30,.4)}
+.lgc h3{font-size:22px;color:#0d2b52}.lgc p{margin:2px 0 8px;font-size:13px;color:#2b4c3f}.lgc label{color:#0d2b52;font-weight:800}
+.lgc .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}.lgc .chips i{font-style:normal;font-size:12px;font-weight:800;background:#fff;border:2px solid #1e4e8c;color:#0d2b52;border-radius:999px;padding:2px 10px}
+.lgc .btn{width:100%;margin-top:14px;font-size:18px}
+
+/* Map / Peta Wilayah & Animasi Tombol Hotspot */
+.pm{max-width:1040px;margin:0 auto}
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:linear-gradient(160deg,var(--wood),var(--wood2));border:3px solid #4da6ff;border-radius:16px 16px 0 0;padding:8px 14px;color:#fff;font-size:13px;font-weight:800}
+.pimg{position:relative;line-height:0;border:4px solid #38bdf8;border-top:0;overflow:hidden;background:#14532d;border-radius:0 0 16px 16px;box-shadow:0 12px 28px rgba(5,45,30,.4)}
+.pimg svg,.pimg img{width:100%;height:auto;display:block}
+
+/* Lencana Foto Pengembang di Pojok Kanan Atas Peta (Lingkaran Bersih Tanpa Ikon Bulan & Bintang) */
+.map-dev-badge{
+  position:absolute;
+  top:14px;
+  right:14px;
+  width:clamp(54px,7.2vw,78px);
+  height:clamp(54px,7.2vw,78px);
+  border-radius:50%;
+  border:3.5px solid #fde047;
+  box-shadow:0 0 0 3px #0d2b52, 0 8px 18px rgba(0,0,0,.5);
+  background:radial-gradient(circle at 30% 30%, #1d4ed8, #0d2b52);
+  overflow:hidden;
+  cursor:pointer;
+  z-index:15;
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1), box-shadow .28s ease;
+}
+.map-dev-badge:hover{
+  transform:scale(1.1) rotate(-3deg);
+  box-shadow:0 0 0 3px #38bdf8, 0 0 22px #fde047, 0 10px 22px rgba(0,0,0,.55);
+}
+.map-dev-badge .photo-clip{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+}
+.map-dev-badge img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center top;
+  display:block;
+}
+
+/* Tombol Hotspot 5 Pos */
+.hs{
+  position:absolute;
+  background:rgba(56,189,248,.08);
+  border:2px dashed rgba(125,211,252,.75);
+  border-radius:16px;
+  cursor:pointer;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1), box-shadow .28s ease, background .28s ease, border-color .28s ease;
+  z-index:5;
+}
+.hs.start-spot{
+  border-radius:999px;
+}
+.hs .badge-pos{
+  margin-top:-11px;
+  background:linear-gradient(180deg,#2563eb,#0d2b52);
+  color:#ffffff;
+  border:1.5px solid #93c5fd;
+  border-radius:999px;
+  padding:1px 8px;
+  font:700 clamp(8px,1.05vw,10.5px) Fredoka,sans-serif;
+  line-height:1.25;
+  box-shadow:0 2px 5px rgba(0,0,0,.45);
+  opacity:.96;
+  transform:translateY(0) scale(.95);
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1), opacity .2s;
+  white-space:nowrap;
+}
+.hs .st{
+  margin-bottom:-8px;
+  font:700 clamp(8px,1.15vw,10.5px) sans-serif;
+  color:#fde047;
+  background:rgba(13,43,82,.92);
+  border:1.5px solid #60a5fa;
+  border-radius:999px;
+  padding:0 7px;
+  line-height:1.35;
+  letter-spacing:.5px;
+  box-shadow:0 2px 5px rgba(0,0,0,.45);
+  transition:transform .25s ease;
+}
+
+/* Efek Hover Kursor Mendekati Tombol Peta */
+.hs:hover{
+  transform:translateY(-4px) scale(1.06);
+  border:2.5px solid #bae6fd;
+  background:rgba(56,189,248,.22);
+  box-shadow:0 0 0 3px rgba(56,189,248,.65), 0 0 22px 4px #38bdf8, 0 10px 18px rgba(0,0,0,.4);
+  z-index:12;
+}
+.hs:hover .badge-pos{
+  transform:translateY(-3px) scale(1.06);
+  opacity:1;
+  background:linear-gradient(180deg,#3b82f6,#1d4ed8);
+}
+.hs:hover .st{
+  transform:scale(1.08);
+}
+.hs:active{
+  transform:translateY(1px) scale(.98);
+}
+
+/* Tombol Hotspot Menu Kanan Bawah Peta (Panduan, Tujuan Pembelajaran, Profil Pengembang) */
+.hs-menu{
+  position:absolute;
+  background:rgba(56,189,248,.08);
+  border:1.5px dashed rgba(125,211,252,.7);
+  border-radius:999px;
+  cursor:pointer;
+  padding:0;
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease, background .25s ease, border-color .25s ease;
+  z-index:6;
+}
+.hs-menu:hover{
+  transform:translateY(-2px) scale(1.05);
+  border:2px solid #bae6fd;
+  background:rgba(56,189,248,.22);
+  box-shadow:0 0 0 2.5px rgba(56,189,248,.6), 0 0 16px 3px #38bdf8, 0 6px 12px rgba(0,0,0,.35);
+  z-index:13;
+}
+.hs-menu:active{
+  transform:translateY(1px) scale(.97);
+}
+
+/* Status Terkunci & Pos Aktif Berikutnya */
+.hs.lock{
+  background:rgba(13,43,82,.56);
+  border:2px dashed rgba(147,197,253,.55);
+  justify-content:center;
+}
+.hs.lock:hover{
+  transform:scale(1.04);
+  border-color:#f87171;
+  box-shadow:0 0 16px rgba(248,113,113,.65);
+  background:rgba(13,43,82,.72);
+}
+.hs .lk{
+  font-size:clamp(26px,4.4vw,38px);
+  line-height:1;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.75));
+  transition:transform .2s;
+}
+.hs.lock:hover .lk{
+  animation:shake .35s ease;
+}
+.hs.nx{
+  animation:pulsePos 1.8s infinite ease-in-out;
+  border-style:solid;
+  border-color:#38bdf8;
+}
+@keyframes pulsePos{
+  0%,100%{box-shadow:0 0 0 2px rgba(56,189,248,.5), 0 0 12px rgba(56,189,248,.6); transform:scale(1)}
+  50%{box-shadow:0 0 0 4px rgba(56,189,248,.85), 0 0 22px #38bdf8; transform:scale(1.025)}
+}
+@keyframes shake{
+  0%,100%{transform:rotate(0deg)}
+  25%{transform:rotate(-12deg)}
+  75%{transform:rotate(12deg)}
+}
+
+/* Grid 5 Tombol Level di Bawah Peta */
+.lvg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+@media(max-width:860px){.lvg{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:540px){.lvg{grid-template-columns:1fr 1fr}}
+.lvb{
+  display:flex;gap:8px;align-items:center;text-align:left;
+  background:var(--paper);color:var(--ink);
+  border:3px solid #2563eb;border-radius:14px;padding:8px;
+  font:inherit;cursor:pointer;
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1), box-shadow .22s ease, border-color .22s ease;
+}
+.lvb:hover:not(.lock){
+  transform:translateY(-4px) scale(1.03);
+  border-color:#16a34a;
+  box-shadow:0 8px 16px rgba(0,0,0,.25), 0 0 0 2px #38bdf8;
+}
+.lvb.lock{opacity:.78;filter:grayscale(.65);border-color:#1e3a5f;background:#e2ecf7}
+.lvb.lock:hover{transform:scale(1.01);border-color:#ef4444}
+.lvb .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 15px Fredoka,sans-serif;flex:none;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.lvb b{display:block;font-size:11.5px;line-height:1.2}
+.lvb small{font-size:10.5px;color:var(--soft)}
+.lvb .stars{margin-left:auto;font-size:11px;white-space:nowrap}
+.lvb.lock .stars{font-size:17px}
+
+/* Gameplay Arena */
+.gb{border-radius:16px 16px 0 0;position:relative;overflow:hidden;color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:92px;border:3px solid #4da6ff;border-bottom:0}
+.gb svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.gb>*{position:relative;z-index:1}.gb h2{font-size:22px;text-shadow:0 2px 4px rgba(0,0,0,.45)}
+.chip{background:rgba(13,43,82,.65);border:1px solid rgba(147,197,253,.45);border-radius:10px;padding:4px 10px;text-align:center;font-size:10px;text-transform:uppercase;letter-spacing:.06em}
+.chip b{display:block;font:700 20px Fredoka,sans-serif;letter-spacing:0}
+.bar{height:10px;background:rgba(0,0,0,.35);border-radius:9px;overflow:hidden;margin:2px 0 12px}.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#4ade80,#38bdf8);transition:width 1s linear}.bar.low i{background:var(--bad)}
+.dots{display:flex;gap:6px;margin-bottom:10px}.dots span{flex:1;height:8px;border-radius:6px;background:rgba(0,0,0,.35)}.dots .ok{background:var(--ok)}.dots .no{background:var(--bad)}.dots .cur{background:#38bdf8}
+.qg{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;align-items:center}
+@media(max-width:620px){.qg{grid-template-columns:1fr}}
+.qt{font-weight:800;font-size:16px;line-height:1.55}.qn{display:inline-block;background:#0d2b52;color:#fff;border-radius:8px;padding:1px 10px;font:700 13px Fredoka;margin-bottom:6px}
+.dgw{background:rgba(255,255,255,.85);border:2px solid #2563eb;border-radius:12px;padding:6px;color:#102a22}.dg{width:100%;max-height:170px;display:block}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}@media(max-width:620px){.pl{grid-template-columns:1fr}}
+.pl h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:#dbeafe}
+.slot{min-height:84px;border:3px dashed #60a5fa;border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;cursor:pointer;background:var(--paper);color:var(--soft);font-size:13px;transition:.15s}.slot.ov{background:#dbeafe}.slot b{font:700 18px Fredoka;color:var(--ink)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.card{background:var(--paper);color:var(--ink);border:3px solid #2563eb;border-radius:12px;padding:11px 8px;font:800 14px inherit;font-family:inherit;cursor:grab;transition:.15s;box-shadow:0 3px 0 #0d2b52}
+.card:hover{transform:translateY(-3px) scale(1.02);border-color:#16a34a}.card.used{opacity:.35}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:2px solid rgba(147,197,253,.25)}
+.ghost{background:#15538f;color:#fff;border:1px solid #7dd3fc;border-radius:10px;padding:8px 14px;font:700 13px inherit;font-family:inherit;cursor:pointer;transition:.15s}
+.ghost:hover{background:#1d6cb8}
+
+/* Modal & Dialogs */
+#modal{position:fixed;inset:0;background:rgba(7,26,52,.72);display:flex;align-items:center;justify-content:center;padding:14px;z-index:50}
+#box{max-width:640px;width:100%;max-height:88vh;overflow:auto;-webkit-user-select:text;user-select:text}
+#box h2{color:#bae6fd;font-size:24px;margin-bottom:8px}#box h3{color:#e0f2fe;font-size:16px;margin:12px 0 4px}#box p,#box li{font-size:14px}#box ul{padding-left:18px;margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;text-align:center}td,th{border:1px solid #2b6cb0;padding:5px}th{background:#0d2b52;color:#fff}
+.big{font:700 44px Fredoka;text-align:center;color:#fde047;margin:0}
+.res{border-radius:12px;padding:10px 12px;margin:8px 0;font-weight:800}.res.ok{background:rgba(31,157,85,.32);border:2px solid var(--ok)}.res.no{background:rgba(214,69,69,.32);border:2px solid var(--bad)}
+textarea{width:100%;height:90px;font:12px monospace;border-radius:8px;border:2px solid #2b6cb0;background:#f8fcff;color:#102a22;-webkit-user-select:text;user-select:text}
+.cb{margin-top:14px;background:linear-gradient(#f2fbf6,#d9f2e6);color:#0d2b52;border:3px solid #38bdf8;border-radius:14px;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-weight:800;font-size:13px}.cb.ok{border-color:#16a34a}.cw svg{width:100%;height:auto;display:block;border-radius:10px;margin-bottom:12px}
+.dev{text-align:center}.av{width:140px;height:140px;margin:4px auto 12px;border-radius:50%;overflow:hidden;border:5px solid #2563eb;box-shadow:0 8px 20px rgba(0,0,0,.25);background:#0d2b52;display:grid;place-items:center;font-size:64px}.tag{display:inline-block;background:linear-gradient(#2563eb,#0d2b52);color:#ffffff;border:2px solid #93c5fd;border-radius:999px;padding:3px 16px;font:700 13px Fredoka,sans-serif;letter-spacing:.12em}.dev h3{font:700 22px Fredoka,sans-serif;margin:10px 0 2px}.dev .rl{font-weight:800;font-size:14px}.dev .tg{margin:10px auto 0;max-width:440px;font-size:13px;border-radius:12px;padding:8px 12px}
+.devbox{background:linear-gradient(165deg,#dbeafe 0%,#f0fdf4 50%,#dcfce7 100%);border:5px solid #2563eb;color:#0d2b52;box-shadow:0 12px 30px rgba(7,35,70,.45),inset 0 0 0 3px #fff}#box.devbox h2{color:#0d2b52}#box.devbox h3{color:#0d2b52}#box.devbox .dev h3{color:#0d2b52!important}#box.devbox .big{color:#1d4ed8}#box.devbox .stars{color:#eab308}.devbox th{background:#0d2b52;color:#fff}.devbox td{border-color:#60a5fa}.devbox .dev .tg{background:rgba(255,255,255,.9);color:#0d2b52;border:2px solid #2563eb;font-weight:700}
+
+.cf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:70}.cf i{position:absolute;top:-24px;border-radius:2px;animation:fl linear forwards}@keyframes fl{to{transform:translateY(112vh) rotate(var(--r))}}
+.gift{background:none;border:0;font-size:84px;line-height:1.1;cursor:pointer;animation:wb 1s infinite}@keyframes wb{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.1)}}
+.rw{animation:pp .5s ease-out}@keyframes pp{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.cf{display:none}.gift,.hs.nx{animation:none}}
+@media(max-width:640px){.hs{min-width:44px;min-height:44px}.lvb{min-height:60px}.map-dev-badge{top:8px;right:8px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand" onclick="goMap()">
+    <div style="width:44px;height:44px;border-radius:50%;overflow:hidden;border:2.5px solid #fde047;background:#0d2b52;display:grid;place-items:center;flex:none">
+      <img src="pengembang.jpg" alt="Logo Pengembang" style="width:100%;height:100%;object-fit:cover;object-position:center top" onerror="this.style.display='none'">
+    </div>
+    <div>
+      <h1>PAI_Keren</h1>
+      <small>Munakahat · PAI &amp; Budi Pekerti Fase F</small>
+    </div>
+  </div>
+  <nav class="nav">
+    <button onclick="info('cp')"><span class="ic" style="--c:#2563eb"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>CP &amp; TP</button>
+    <button onclick="info('pt')"><span class="ic" style="--c:#0284c7"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13"/></svg></span>Petunjuk</button>
+    <button onclick="info('mt')"><span class="ic" style="--c:#16a34a"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L4 8v12h16V8l-8-5z"/><path d="M9 20v-6h6v6"/></svg></span>Materi</button>
+    <button onclick="info('pg')"><span class="ic" style="--c:#4f46e5"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></span>Info Game</button>
+    <button onclick="cert()"><span class="ic" style="--c:#0d9488"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></span>Sertifikat</button>
+    <button id="bRk" onclick="rekap()"><span class="ic" style="--c:#1e40af"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V4M16 20v-7M2 20h20"/></svg></span>Rekap</button>
+    <button id="snd" onclick="mute()" aria-label="Suara">🔊</button>
+  </nav>
+</header>
+
+<main>
+  <!-- HALAMAN AWAL / LOGIN -->
+  <section id="s-w">
+    <div class="lg">
+      <div class="lgi">
+        <img src="thumbnail.jpg" alt="Banner PAI_Keren" style="width:100%;height:270px;object-fit:cover;display:block" onerror="this.style.display='none'">
+        <div class="lgt">
+          <small>PAI &amp; Budi Pekerti · Fase F (Kelas XI / XII)</small>
+          <h2>SakinahQuest</h2>
+          <span>Jelajah Cahaya Munakahat dalam Islam</span>
+        </div>
+      </div>
+      <div class="lgc">
+        <h3>Assalamu'alaikum, Penjelajah Ilmu!</h3>
+        <p>Tuntaskan <b>5 Pos Petualangan Fikih Munakahat</b> untuk meraih <b>Sertifikat Kelulusan</b>. Isi identitasmu sebelum memulai perjalanan:</p>
+        <div class="chips">
+          <i>🕌 5 Pos Munakahat</i>
+          <i>📜 25 Misi Kasus Nyata</i>
+          <i>⭐ Total 15 Bintang</i>
+          <i>🏆 Sertifikat Digital</i>
+        </div>
+        <label for="in-n">Nama Lengkap Peserta Didik</label>
+        <input id="in-n" placeholder="Contoh: Ahmad Fauzan / Aisyah Humaira" maxlength="40">
+        <label for="in-k">Kelas / Fase</label>
+        <input id="in-k" placeholder="Contoh: XI IPA 1 / XII TKJ 2" maxlength="25">
+        <button class="btn g" onclick="start()">Mulai Petualangan Munakahat ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN PETA WILAYAH -->
+  <section id="s-m" class="hidden">
+    <div class="pm">
+      <div class="pbar">
+        <span id="u-tag">👤 Peserta Didik</span>
+        <span id="u-st">⭐ 0/15 Bintang · 0/5 Pos Tuntas</span>
+        <button class="ghost" onclick="out()" style="padding:4px 10px;font-size:12px">Ganti Akun</button>
+      </div>
+      <div class="pimg">
+        <!-- GAMBAR PETA UTAMA -->
+        <img src="peta-munakahat.png" alt="Peta Wilayah Munakahat" style="width:100%;height:auto;display:block">
+
+        <!-- LENCANA FOTO PENGEMBANG DI POJOK KANAN ATAS PETA (TANPA IKON BULAN & BINTANG) -->
+        <div class="map-dev-badge" title="Profil Pengembang: Dirlan, S.PdI., M.Si." onmouseenter="playHoverSound(true)" onclick="info('pg')">
+          <div class="photo-clip">
+            <img src="pengembang.jpg" alt="Foto Pengembang" onerror="this.parentElement.innerHTML='<span style=\'font-size:28px\'>🕌</span>'">
+          </div>
+        </div>
+        
+        <!-- 5 TOMBOL HOTSPOT POS INTERAKTIF -->
+        <div id="hs-wrap"></div>
+
+        <!-- 3 TOMBOL HOTSPOT MENU KANAN BAWAH PETA -->
+        <button class="hs-menu" style="left:86.2%;top:52.2%;width:11.6%;height:6.2%" title="Panduan Bermain" aria-label="Panduan" onmouseenter="playHoverSound(true)" onclick="info('pt')"></button>
+        <button class="hs-menu" style="left:86.2%;top:60.8%;width:11.6%;height:6.6%" title="Tujuan Pembelajaran" aria-label="Tujuan Pembelajaran" onmouseenter="playHoverSound(true)" onclick="info('cp')"></button>
+        <button class="hs-menu" style="left:86.2%;top:69.8%;width:11.6%;height:6.6%" title="Profil Pengembang" aria-label="Profil Pengembang" onmouseenter="playHoverSound(true)" onclick="info('pg')"></button>
+      </div>
+
+      <!-- Grid 5 Tombol Level -->
+      <div class="lvg" id="lvg"></div>
+
+      <!-- Bar Sertifikat -->
+      <div class="cb" id="cbar">
+        <span id="cmsg">🎯 Selesaikan seluruh 5 Pos untuk membuka Sertifikat Kelulusan!</span>
+        <button class="btn" id="cbtn" onclick="cert()" style="padding:7px 14px;font-size:14px">Lihat Sertifikat 🏆</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN GAMEPLAY / ARENA MISI -->
+  <section id="s-g" class="hidden">
+    <div class="gb" id="g-ban">
+      <div id="g-svg"></div>
+      <div>
+        <span class="qn" id="g-lv" style="background:rgba(13,43,82,.65)">POS 1</span>
+        <h2 id="g-tt">Judul Pos</h2>
+        <small id="g-sub">Subjudul</small>
+      </div>
+      <div style="display:flex;gap:8px">
+        <div class="chip">Waktu<b id="g-tm">90</b></div>
+        <div class="chip">Skor<b id="g-sc">0</b></div>
+      </div>
+    </div>
+
+    <div class="wood" style="border-radius:0 0 20px 20px">
+      <div class="bar" id="tbar"><i id="tfill"></i></div>
+      <div class="dots" id="dots"></div>
+
+      <div class="paper">
+        <div class="qg">
+          <div>
+            <span class="qn" id="q-no">Misi 1 / 5</span>
+            <div class="qt" id="q-tx">Pertanyaan akan muncul di sini...</div>
+          </div>
+          <div class="dgw" id="q-dg"></div>
+        </div>
+      </div>
+
+      <div class="pl">
+        <div>
+          <h4>📥 Kotak Jawaban (Klik / Seret Kartu ke Sini)</h4>
+          <div class="slot" id="slot" onclick="clearSlot()">Seret kartu jawaban ke sini atau klik pilihan di kanan</div>
+        </div>
+        <div>
+          <h4>🃏 Pilihan Jawaban</h4>
+          <div class="opts" id="opts"></div>
+        </div>
+      </div>
+
+      <div class="foot">
+        <button class="ghost" onclick="quitLevel()">← Kembali ke Peta</button>
+        <button class="btn g" id="b-cek" onclick="checkAns()" disabled>Periksa Jawaban ✔</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- MODAL POPUP -->
+<div id="modal" class="hidden" onclick="if(event.target===this)closeModal()">
+  <div class="wood" id="box"></div>
+</div>
+
+<script>
+/* ================= DATA MATERI & SOAL 5 POS MUNAKAHAT FASE F ================= */
+const LEVELS = [
+  {
+    id: 0,
+    badge: "▶ Stage 1",
+    title: "Ketentuan Pernikahan",
+    sub: "Pengertian, Dalil, & Prinsip Dasar Munakahat",
+    color: "#1e40af",
+    isStartSpot: true,
+    pos: {l:"3.8%", t:"86.2%", w:"22.5%", h:"13.5%"},
+    qs: [
+      {
+        t: "Secara bahasa, kata 'Nikah' (النكاح) berasal dari bahasa Arab yang bermakna...",
+        o: ["Al-Wath'u & Adh-Dhammu (berkumpul/menghimpun)", "Al-Firaq (berpisah & mandiri)", "At-Tijarah (perjanjian dagang)", "Al-Ibadah (pengabdian mutlak)"],
+        a: 0,
+        e: "Secara etimologi, nikah berarti al-wath'u dan adh-dhammu (berkumpul/menghimpun), sedangkan secara syariat adalah akad yang menghalalkan pergaulan antara laki-laki dan perempuan yang bukan mahram.",
+        d: "dalil"
+      },
+      {
+        t: "Dalam Al-Qur'an (QS. An-Nisa: 21), ikatan pernikahan disebut sebagai perjanjian yang sangat kuat dan agung dengan istilah...",
+        o: ["Mitsaqan Ghalizha", "Hablum Minannas", "Uswatun Hasanah", "Mu'asyarah bil Ma'ruf"],
+        a: 0,
+        e: "Allah SWT menyebut akad pernikahan sebagai 'Mitsaqan Ghalizha' (perjanjian yang teguh/agung), sebagaimana perjanjian Allah dengan para nabi.",
+        d: "dalil"
+      },
+      {
+        t: "Berdasarkan QS. Ar-Rum ayat 21, Allah menciptakan pasangan hidup dari jenismu sendiri agar tercipta tiga pilar utama dalam rumah tangga, yaitu...",
+        o: ["Sakinah, Mawaddah, wa Rahmah", "Kaya, Terkenal, dan Berkuasa", "Taat, Patuh, dan Diam", "Mandiri, Bebas, dan Setara"],
+        a: 0,
+        e: "QS. Ar-Rum [30]: 21 menegaskan tujuan pernikahan adalah meraih ketenteraman (sakinah), rasa cinta (mawaddah), dan kasih sayang (rahmah).",
+        d: "sakinah"
+      },
+      {
+        t: "Menurut Undang-Undang Perkawinan di Indonesia (UU No. 16 Tahun 2019), batas minimal usia menikah bagi calon mempelai pria dan wanita adalah...",
+        o: ["19 tahun untuk pria dan 19 tahun untuk wanita", "21 tahun untuk pria dan 18 tahun untuk wanita", "18 tahun untuk pria dan 16 tahun untuk wanita", "20 tahun untuk pria dan 17 tahun untuk wanita"],
+        a: 0,
+        e: "UU No. 16 Tahun 2019 menyamakan batas usia minimal menikah bagi laki-laki dan perempuan yaitu 19 tahun demi kesiapan fisik, mental, dan reproduksi.",
+        d: "uu"
+      },
+      {
+        t: "Masa pengenalan dan peminangan seorang laki-laki terhadap perempuan sebelum dilangsungkannya akad nikah dalam syariat Islam disebut...",
+        o: ["Khitbah", "Iddah", "Hadhanah", "Walimah"],
+        a: 0,
+        e: "Khitbah (peminangan/lamaran) adalah penyampaian kehendak untuk menikahi seorang wanita. Selama masa khitbah, keduanya tetap berstatus bukan mahram.",
+        d: "dalil"
+      }
+    ]
+  },
+  {
+    id: 1,
+    badge: "▶ Stage 2",
+    title: "Rukun dan Syarat",
+    sub: "5 Rukun Nikah, Urutan Wali, Saksi, & Mahram",
+    color: "#155e75",
+    pos: {l:"35.5%", t:"26.5%", w:"15.2%", h:"23.5%"},
+    qs: [
+      {
+        t: "Menurut jumhur ulama (mayoritas ulama fikih), jumlah rukun nikah yang wajib terpenuhi agar akad pernikahan dinyatakan sah ada...",
+        o: ["5 Rukun", "3 Rukun", "4 Rukun", "6 Rukun"],
+        a: 0,
+        e: "5 Rukun Nikah adalah: (1) Calon suami, (2) Calon istri, (3) Wali nikah, (4) Dua orang saksi laki-laki adil, dan (5) Shighat (Ijab dan Qabul).",
+        d: "rukun"
+      },
+      {
+        t: "Apabila ayah kandung calon mempelai wanita telah wafat, siapakah yang berhak menjadi wali nasab berikutnya dalam urutan perwalian nikah?",
+        o: ["Kakek (ayah dari ayah)", "Paman dari pihak ibu", "Saudara laki-laki seibu", "Kepala KUA (Wali Hakim)"],
+        a: 0,
+        e: "Urutan wali nasab pertama adalah ayah kandung, kemudian kakek (ayah dari ayah dan seterusnya ke atas), lalu saudara laki-laki sekandung, saudara laki-laki seayah, dst.",
+        d: "wali"
+      },
+      {
+        t: "Syarat sah dua orang saksi dalam akad pernikahan menurut syariat Islam adalah...",
+        o: ["Islam, baligh, berakal, laki-laki, adil, mendengar & melihat", "Minimal 1 laki-laki atau 2 perempuan dewasa", "Harus berasal dari keluarga mempelai laki-laki", "Memiliki jabatan pemerintahan setempat"],
+        a: 0,
+        e: "Saksi akad nikah disyaratkan dua orang laki-laki muslim, baligh, berakal sehat, adil (tidak fasik), serta dapat mendengar dan melihat prosesi ijab qabul.",
+        d: "rukun"
+      },
+      {
+        t: "Berdasarkan QS. An-Nisa ayat 23, penyebab seseorang menjadi mahram muabbad (haram dinikahi selamanya) terbagi menjadi tiga sebab, yaitu...",
+        o: ["Keturunan (nasab), persusuan (radha'ah), & pernikahan (mushaharah)", "Perbedaan suku, usia, dan status sosial", "Jarak tempat tinggal, profesi, dan pendidikan", "Ikatan tetangga, persusuan, dan rekan kerja"],
+        a: 0,
+        e: "Tiga penyebab mahram selamanya (muabbad) adalah: Nasab (keturunan), Radha'ah (persusuan minimal 5 kali kenyang di usia < 2 tahun), dan Mushaharah (semenda/pernikahan).",
+        d: "mahram"
+      },
+      {
+        t: "Ucapan penyerahan dari pihak wali mempelai wanita kepada mempelai pria saat akad nikah berlangsung disebut...",
+        o: ["Ijab", "Qabul", "Khitbah", "Ta'aruf"],
+        a: 0,
+        e: "Ijab adalah pernyataan penyerahan dari wali ('Aku nikahkan engkau dengan putriku...'), sedangkan Qabul adalah pernyataan penerimaan dari calon suami ('Aku terima nikahnya...').",
+        d: "rukun"
+      }
+    ]
+  },
+  {
+    id: 2,
+    badge: "▶ Stage 3",
+    title: "Hukum Pernikahan dan Talak",
+    sub: "5 Hukum Nikah, Pernikahan Terlarang, & Jenis Talak",
+    color: "#1d4ed8",
+    pos: {l:"63.8%", t:"31.5%", w:"15.2%", h:"22.5%"},
+    qs: [
+      {
+        t: "Perhatikan kasus: Pemuda A sudah mampu lahir batin, memiliki penghasilan tetap, dan khawatir terjerumus zina jika tidak segera menikah. Hukum menikah baginya adalah...",
+        o: ["Wajib", "Sunnah", "Mubah", "Makruh"],
+        a: 0,
+        e: "Hukum menikah menjadi WAJIB bagi orang yang telah mampu secara fisik maupun finansial serta dikhawatirkan terjerumus perbuatan zina apabila tidak segera menikah.",
+        d: "hukum"
+      },
+      {
+        t: "Seseorang berniat menikahi pasangannya dengan tujuan menyakiti, menelantarkan, atau membalas dendam kepada keluarganya. Hukum pernikahan tersebut adalah...",
+        o: ["Haram", "Makruh", "Sunnah Muakkad", "Mubah"],
+        a: 0,
+        e: "Menikah dengan niat buruk untuk menyakiti, menzalimi, atau merugikan pasangan hukumnya HARAM karena bertentangan dengan tujuan syariat Islam.",
+        d: "hukum"
+      },
+      {
+        t: "Pernikahan yang dilakukan oleh seorang laki-laki dengan wanita yang sudah ditalak tiga (talak ba'in kubra) oleh mantan suaminya, dengan niat agar wanita itu diceraikan kembali supaya halal bagi suami pertama, disebut...",
+        o: ["Nikah Muhallil", "Nikah Mut'ah", "Nikah Syighar", "Nikah Sirri"],
+        a: 0,
+        e: "Nikah Muhallil (rekayasa pernikahan untuk menghalalkan mantan istri talak tiga kembali ke suami pertama) dilaknat oleh Rasulullah SAW dan hukumnya haram.",
+        d: "larangan"
+      },
+      {
+        t: "Talak yang dijatuhkan suami kepada istrinya untuk pertama atau kedua kalinya, di mana suami masih berhak kembali (rujuk) selama masa iddah tanpa akad baru, disebut...",
+        o: ["Talak Raj'i", "Talak Ba'in Kubra", "Talak Ba'in Sughra", "Khulu'"],
+        a: 0,
+        e: "Talak Raj'i (talak 1 dan 2) memungkinkan suami merujuk istrinya kembali selama masih berada dalam masa iddah tanpa perlu akad dan mahar baru.",
+        d: "talak"
+      },
+      {
+        t: "Pernikahan dengan batasan waktu tertentu (kawin kontrak) yang disepakati saat akad berlangsung disebut...",
+        o: ["Nikah Mut'ah", "Nikah Tahlil", "Nikah Misyar", "Nikah Khitbah"],
+        a: 0,
+        e: "Nikah Mut'ah (kawin kontrak berbatas waktu) diharamkan dalam Islam karena tujuan pernikahan adalah membangun ikatan abadi (mitsaqan ghalizha).",
+        d: "larangan"
+      }
+    ]
+  },
+  {
+    id: 3,
+    badge: "▶ Stage 4",
+    title: "Iddah, Mut'ah dan Nafkah",
+    sub: "Ketentuan Masa Tunggu, Mahar, & Hak Nafkah",
+    color: "#0f3d7a",
+    pos: {l:"36.5%", t:"56.2%", w:"16.2%", h:"25.5%"},
+    qs: [
+      {
+        t: "Masa menunggu bagi seorang perempuan setelah diceraikan suaminya atau ditinggal wafat sebelum diperbolehkan menikah kembali dengan laki-laki lain disebut...",
+        o: ["Masa Iddah", "Masa Khitbah", "Masa Hadhanah", "Masa Nusyuz"],
+        a: 0,
+        e: "Iddah adalah masa tunggu untuk memastikan kebersihan rahim, memberi kesempatan berpikir untuk rujuk, serta bentuk penghormatan atas ikatan pernikahan sebelumnya.",
+        d: "iddah"
+      },
+      {
+        t: "Berapakah masa iddah bagi seorang istri yang ditinggal wafat oleh suaminya dalam keadaan tidak hamil?",
+        o: ["4 bulan 10 hari", "3 kali suci (quru')", "3 bulan kalender", "40 hari"],
+        a: 0,
+        e: "Berdasarkan QS. Al-Baqarah ayat 234, masa iddah istri yang ditinggal wafat suaminya (dan tidak sedang hamil) adalah 4 bulan 10 hari.",
+        d: "iddah"
+      },
+      {
+        t: "Apabila seorang istri diceraikan suaminya dalam kondisi sedang mengandung (hamil), maka masa iddahnya berakhir sampai...",
+        o: ["Ia melahirkan kandungannya", "3 kali masa suci (quru')", "4 bulan 10 hari sejak talak", "1 tahun penuh"],
+        a: 0,
+        e: "Berdasarkan QS. At-Talaq ayat 4, masa iddah perempuan hamil (baik karena cerai hidup maupun cerai mati) adalah hingga ia melahirkan kandungannya.",
+        d: "iddah"
+      },
+      {
+        t: "Pemberian wajib dari calon suami kepada calon istri sebagai simbol penghormatan dan ketulusan hati dalam pernikahan disebut...",
+        o: ["Mahar (Shadaq)", "Hibah Keluarga", "Zakat Mal", "Warisan"],
+        a: 0,
+        e: "Mahar (shadaq) adalah hak penuh istri yang wajib diberikan oleh suami sebagai tanda cinta dan penghormatan (QS. An-Nisa: 4).",
+        d: "mahar"
+      },
+      {
+        t: "Dalam fikih munakahat, pemberian penghibur dari mantan suami kepada istri yang diceraikannya (bukan karena kesalahan istri) sebagai bekal hidup disebut...",
+        o: ["Nafkah Mut'ah", "Mahar Mitsil", "Nafkah Hadhanah", "Diyat"],
+        a: 0,
+        e: "Mut'ah (nafkah mut'ah pasca perceraian) adalah pemberian dari suami kepada istri yang ditalaknya sesuai kemampuan suami sebagai penghibur hati (QS. Al-Baqarah: 241).",
+        d: "mahar"
+      }
+    ]
+  },
+  {
+    id: 4,
+    badge: "▶ Stage 5",
+    title: "Istana Sakinah & Hikmah",
+    sub: "Hak Kewajiban Suami Istri & Hikmah Pernikahan",
+    color: "#0b7a6f",
+    pos: {l:"65.8%", t:"60.2%", w:"16.2%", h:"24.5%"},
+    qs: [
+      {
+        t: "Salah satu kewajiban bersama (timbal balik) antara suami dan istri dalam membangun keluarga sakinah adalah...",
+        o: ["Mu'asyarah bil Ma'ruf (bergaul dengan cara yang baik dan saling menghormati)", "Membebankan seluruh pekerjaan rumah tangga hanya pada satu pihak", "Menyebarkan rahasia kekurangan pasangan ke media sosial", "Memutus silaturahmi dengan keluarga besar pasangan"],
+        a: 0,
+        e: "QS. An-Nisa ayat 19 memerintahkan pasangan suami istri untuk bergaul secara patut (mu'asyarah bil ma'ruf), saling menjaga kehormatan, dan bekerja sama.",
+        d: "sakinah"
+      },
+      {
+        t: "Kewajiban utama seorang suami terhadap istri dan anak-anaknya dalam rumah tangga meliputi...",
+        o: ["Memberi nafkah lahir batin, tempat tinggal layak, pendidikan, & perlindungan", "Menyerahkan seluruh tanggung jawab ekonomi kepada istri", "Melarang istri berbakti kepada kedua orang tuanya", "Mengabaikan pendidikan agama anak-anaknya"],
+        a: 0,
+        e: "Suami berperan sebagai pemimpin keluarga (qawwam) yang wajib menafkahi secara ma'ruf, membimbing agama, dan melindungi seluruh anggota keluarga.",
+        d: "sakinah"
+      },
+      {
+        t: "Hak pengasuhan dan pemeliharaan anak yang masih kecil (belum mumayyiz) dalam istilah fikih munakahat disebut...",
+        o: ["Hadhanah", "Khitbah", "Rujuk", "Syiqaq"],
+        a: 0,
+        e: "Hadhanah adalah hak dan tanggung jawab pemeliharaan, pengasuhan, serta pendidikan anak yang masih kecil hingga ia mampu mandiri.",
+        d: "sakinah"
+      },
+      {
+        t: "Perselisihan atau percekcokan tajam yang terjadi antara suami dan istri sehingga dikhawatirkan memicu perceraian dalam fikih disebut...",
+        o: ["Syiqaq", "Walimah", "Rujuk", "Mahar"],
+        a: 0,
+        e: "Syiqaq adalah krisis/perselisihan hebat dalam rumah tangga. Islam menganjurkan penyelesaiannya melalui juru damai (hakam) dari keluarga kedua belah pihak (QS. An-Nisa: 35).",
+        d: "talak"
+      },
+      {
+        t: "Berikut ini yang merupakan hikmah utama disyariatkannya pernikahan dalam Islam adalah...",
+        o: ["Menjaga kesucian diri, melestarikan keturunan sah, & menumbuhkan tanggung jawab", "Membatasi ruang gerak dalam menuntut ilmu dan berkarya", "Menghilangkan kewajiban berbakti kepada kedua orang tua", "Menjadikan harta sebagai satu-satunya ukuran kemuliaan"],
+        a: 0,
+        e: "Pernikahan menjaga kehormatan diri dari perbuatan keji, meneruskan generasi berakhlak mulia, dan memupuk jiwa tanggung jawab serta kasih sayang.",
+        d: "sakinah"
+      }
+    ]
+  }
+];
+
+/* ================= STATE & PENYIMPANAN ================= */
+const KEY = "pai_smabar_munakahat_5pos_v2";
+let st = JSON.parse(localStorage.getItem(KEY) || "null") || {
+  user: null,
+  stars: [0,0,0,0,0],
+  scores: [0,0,0,0,0],
+  muted: false
+};
+while(st.stars.length < 5) st.stars.push(0);
+while(st.scores.length < 5) st.scores.push(0);
+
+function save(){ localStorage.setItem(KEY, JSON.stringify(st)); }
+
+/* ================= EFEK SUARA (WEB AUDIO API) ================= */
+let actx = null;
+let lastHoverTime = 0;
+
+function beep(type){
+  if(st.muted) return;
+  try{
+    if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if(actx.state === 'suspended') actx.resume();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.connect(g); g.connect(actx.destination);
+    const now = actx.currentTime;
+
+    if(type === 'hover'){
+      o.type = 'sine';
+      o.frequency.setValueAtTime(660, now);
+      o.frequency.exponentialRampToValueAtTime(990, now + 0.09);
+      g.gain.setValueAtTime(0.07, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      o.start(now); o.stop(now + 0.11);
+    } else if(type === 'hoverLock'){
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(190, now);
+      o.frequency.exponentialRampToValueAtTime(140, now + 0.08);
+      g.gain.setValueAtTime(0.06, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      o.start(now); o.stop(now + 0.09);
+    } else if(type === 'ok'){
+      o.type='triangle'; o.frequency.setValueAtTime(523.25,now); o.frequency.setValueAtTime(659.25,now+0.1); o.frequency.setValueAtTime(783.99,now+0.2);
+      g.gain.setValueAtTime(0.18,now); g.gain.exponentialRampToValueAtTime(0.001,now+0.4);
+      o.start(now); o.stop(now+0.4);
+    } else if(type === 'no'){
+      o.type='sawtooth'; o.frequency.setValueAtTime(220,now); o.frequency.setValueAtTime(175,now+0.15);
+      g.gain.setValueAtTime(0.15,now); g.gain.exponentialRampToValueAtTime(0.001,now+0.35);
+      o.start(now); o.stop(now+0.35);
+    } else if(type === 'win'){
+      o.type='triangle';
+      [523.25,659.25,783.99,1046.5].forEach((f,i)=>o.frequency.setValueAtTime(f,now+i*0.11));
+      g.gain.setValueAtTime(0.2,now); g.gain.exponentialRampToValueAtTime(0.001,now+0.6);
+      o.start(now); o.stop(now+0.6);
+    } else {
+      o.type='sine'; o.frequency.setValueAtTime(480,now);
+      g.gain.setValueAtTime(0.09,now); g.gain.exponentialRampToValueAtTime(0.001,now+0.08);
+      o.start(now); o.stop(now+0.08);
+    }
+  }catch(e){}
+}
+
+function playHoverSound(unlocked){
+  const now = Date.now();
+  if(now - lastHoverTime < 110) return;
+  lastHoverTime = now;
+  beep(unlocked ? 'hover' : 'hoverLock');
+}
+
+function mute(){
+  st.muted = !st.muted; save();
+  document.getElementById("snd").textContent = st.muted ? "🔇" : "🔊";
+}
+
+/* ================= NAVIGASI LAYAR ================= */
+function show(id){
+  ["s-w","s-m","s-g"].forEach(s => document.getElementById(s).classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function start(){
+  const n = document.getElementById("in-n").value.trim();
+  const k = document.getElementById("in-k").value.trim();
+  if(!n || !k){
+    alert("Mohon isi Nama Lengkap dan Kelas/Fase terlebih dahulu!");
+    return;
+  }
+  st.user = {name: n, kelas: k, date: new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})};
+  save(); beep('click'); renderMap(); show("s-m");
+}
+
+function out(){
+  if(confirm("Ganti akun peserta didik? Progres saat ini tetap tersimpan di perangkat ini.")){
+    show("s-w");
+  }
+}
+
+function goMap(){
+  if(!st.user){ show("s-w"); return; }
+  if(timer){ clearInterval(timer); timer = null; }
+  renderMap(); show("s-m");
+}
+
+/* ================= RENDER PETA WILAYAH (5 TOMBOL POS) ================= */
+function renderMap(){
+  document.getElementById("snd").textContent = st.muted ? "🔇" : "🔊";
+  document.getElementById("u-tag").textContent = `👤 ${st.user.name} (${st.user.kelas})`;
+  const totStars = st.stars.reduce((a,b)=>a+b,0);
+  const doneCnt = st.stars.filter(s=>s>0).length;
+  document.getElementById("u-st").textContent = `⭐ ${totStars}/15 Bintang · ${doneCnt}/5 Pos Tuntas`;
+
+  const hsWrap = document.getElementById("hs-wrap");
+  const lvg = document.getElementById("lvg");
+  hsWrap.innerHTML = ""; lvg.innerHTML = "";
+
+  LEVELS.forEach((lv, i) => {
+    const unlocked = i === 0 || st.stars[i-1] > 0;
+    const isNext = unlocked && st.stars[i] === 0;
+    const starStr = "★".repeat(st.stars[i]) + "☆".repeat(3 - st.stars[i]);
+
+    // 1. Tombol Hotspot Interaktif di atas Gambar Peta (5 Pos)
+    const hs = document.createElement("button");
+    hs.className = "hs" + (lv.isStartSpot ? " start-spot" : "") + (unlocked ? (isNext ? " nx" : "") : " lock");
+    hs.style.cssText = `left:${lv.pos.l};top:${lv.pos.t};width:${lv.pos.w};height:${lv.pos.h}`;
+    hs.setAttribute("aria-label", lv.title);
+    hs.innerHTML = unlocked
+      ? `<span class="badge-pos">${lv.badge}</span><span class="st">${starStr}</span>`
+      : `<span class="lk">🔒</span>`;
+
+    hs.onmouseenter = () => playHoverSound(unlocked);
+    hs.onclick = () => unlocked ? startLevel(i) : alert(`Selesaikan Pos ${i} terlebih dahulu untuk membuka Pos ${i+1}!`);
+    hsWrap.appendChild(hs);
+
+    // 2. Kartu Tombol Level di Bawah Peta (5 Kartu)
+    const btn = document.createElement("button");
+    btn.className = "lvb" + (unlocked ? "" : " lock");
+    btn.innerHTML = `
+      <span class="n" style="background:${lv.color}">${i+1}</span>
+      <div>
+        <b>${lv.title}</b>
+        <small>${unlocked ? `Skor: ${st.scores[i]}` : "Terkunci"}</small>
+      </div>
+      <span class="stars">${unlocked ? starStr : "🔒"}</span>
+    `;
+    btn.onmouseenter = () => playHoverSound(unlocked);
+    btn.onclick = () => unlocked ? startLevel(i) : alert(`Selesaikan Pos ${i} terlebih dahulu!`);
+    lvg.appendChild(btn);
+  });
+
+  const allDone = doneCnt === 5;
+  const cbar = document.getElementById("cbar");
+  cbar.className = "cb" + (allDone ? " ok" : "");
+  document.getElementById("cmsg").textContent = allDone
+    ? `🎉 Alhamdulillah! Seluruh 5 Pos Munakahat telah tuntas (${totStars}/15 Bintang). Sertifikat siap dicetak!`
+    : `🎯 Selesaikan seluruh 5 Pos untuk membuka Sertifikat Kelulusan! (${doneCnt}/5 Pos selesai)`;
+}
+
+/* ================= ILUSTRASI SVG MATERI PER SOAL ================= */
+function getDiagram(type){
+  const map = {
+    dalil: `<svg class="dg" viewBox="0 0 260 130"><rect width="260" height="130" rx="10" fill="#e6f7f4"/><text x="130" y="34" text-anchor="middle" font-family="serif" font-size="22" fill="#085c54" font-weight="bold">النِّكَاحُ = الضَّمُّ وَالْجَمْعُ</text><text x="130" y="62" text-anchor="middle" font-size="12" fill="#1b2e25" font-weight="700">Akad Suci Menghalalkan Pergaulan</text><rect x="35" y="76" width="190" height="36" rx="8" fill="#0d2b52"/><text x="130" y="99" text-anchor="middle" font-size="12" fill="#bae6fd" font-weight="700">Mitsaqan Ghalizha (Perjanjian Agung)</text></svg>`,
+    hukum: `<svg class="dg" viewBox="0 0 260 130"><rect width="260" height="130" rx="10" fill="#eff6ff"/><text x="130" y="24" text-anchor="middle" font-size="12" fill="#0d2b52" font-weight="800">5 HUKUM TAKLIFI PERNIKAHAN</text><g font-size="11" font-weight="700" text-anchor="middle"><rect x="14" y="38" width="72" height="34" rx="6" fill="#16a34a"/><text x="50" y="59" fill="#fff">WAJIB</text><rect x="94" y="38" width="72" height="34" rx="6" fill="#2563eb"/><text x="130" y="59" fill="#fff">SUNNAH</text><rect x="174" y="38" width="72" height="34" rx="6" fill="#0284c7"/><text x="210" y="59" fill="#fff">MUBAH</text><rect x="52" y="80" width="72" height="34" rx="6" fill="#1e3a8a"/><text x="88" y="101" fill="#fff">MAKRUH</text><rect x="136" y="80" width="72" height="34" rx="6" fill="#dc2626"/><text x="172" y="101" fill="#fff">HARAM</text></g></svg>`,
+    sakinah: `<svg class="dg" viewBox="0 0 260 130"><rect width="260" height="130" rx="10" fill="#e8f8f0"/><circle cx="130" cy="42" r="24" fill="#2563eb" stroke="#0d2b52" stroke-width="2"/><text x="130" y="47" text-anchor="middle" font-size="18">🕌</text><text x="130" y="84" text-anchor="middle" font-size="12" fill="#0d2b52" font-weight="800">QS. Ar-Rum [30] : 21</text><text x="130" y="106" text-anchor="middle" font-size="11" fill="#102a22" font-weight="700">Sakinah · Mawaddah · Rahmah</text></svg>`,
+    rukun: `<svg class="dg" viewBox="0 0 260 130"><rect width="260" height="130" rx="10" fill="#e0f2fe"/><text x="130" y="24" text-anchor="middle" font-size="12" fill="#0d2b52" font-weight="800">5 RUKUN NIKAH (JUMHUR ULAMA)</text><g font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle"><rect x="15" y="36" width="110" height="24" rx="5" fill="#0d2b52"/><text x="70" y="52">1. Calon Suami</text><rect x="135" y="36" width="110" height="24" rx="5" fill="#0d2b52"/><text x="190" y="52">2. Calon Istri</text><rect x="15" y="66" width="110" height="24" rx="5" fill="#1d4ed8"/><text x="70" y="82">3. Wali Nikah</text><rect x="135" y="66" width="110" height="24" rx="5" fill="#1d4ed8"/><text x="190" y="82">4. Dua Orang Saksi</text><rect x="45" y="96" width="170" height="24" rx="5" fill="#15803d"/><text x="130" y="112">5. Shighat (Ijab &amp; Qabul)</text></g></svg>`,
+    wali: `<svg class="dg" viewBox="0 0 260 130"><rect width="260" height="130" rx="10" fill="#eff6ff"/><text x="130" y="24" text-anchor="middle" font-size="12" fill="#0d2b52" font-weight="800">URUTAN WALI NASAB</text><text x="130" y="48" text-anchor="middle" font-size="11.5" fill="#102a22" font-weight="700">1. Ayah Kandung</text><text x="130" y="66" text-anchor="middle" font-size="11" fill="#1d4ed8" font-weight="700">↓ 2. Kakek (Ayah dari Ayah)</text><text x="130" y="84" text-anchor="middle" font-size="11" fill="#102a22" font-weight="700">↓ 3. Saudara Laki-laki Sekandung</text><text x="130" y="102" text-anchor="middle" font-size="11" fill="#3e6658" font-weight="700">↓ 4. Saudara Laki-laki Seayah, dst.</text></svg>`,
+    mahar: `<svg class="dg" viewBox="0 0 260 130"><rect width="260" height="130" rx="10" fill="#dbeafe"/><text x="130" y="48" text-anchor="middle" font-size="32">💍📖</text><text x="130" y="78" text-anchor="middle" font-size="13" fill="#0d2b52" font-weight="800">MAHAR &amp; NAFKAH MUT'AH</text><text x="130" y="100" text-anchor="middle" font-size="11" fill="#102a22" font-weight="700">Hak Istri · QS. An-Nisa : 4 &amp; Al-Baqarah : 241</text></svg>`,
+    mahram: `<svg class="dg" viewBox="0 0 260 130"><rect width="260" height="130" rx="10" fill="#e0e7ff"/><text x="130" y="24" text-anchor="middle" font-size="12" fill="#1e3a8a" font-weight="800">KATEGORI MAHRAM (QS. An-Nisa: 23)</text><rect x="20" y="38" width="220" height="36" rx="6" fill="#1e40af"/><text x="130" y="54" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">Muabbad (Selamanya)</text><text x="130" y="68" text-anchor="middle" font-size="9.5" fill="#dbeafe">Nasab · Radha'ah (Persusuan) · Mushaharah</text><rect x="20" y="82" width="220" height="34" rx="6" fill="#2563eb"/><text x="130" y="103" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">Ghairu Muabbad (Sementara, misal: Ipar)</text></svg>`,
+    larangan: `<svg class="dg" viewBox="0 0 260 130"><rect width="260" height="130" rx="10" fill="#fee2e2"/><text x="130" y="26" text-anchor="middle" font-size="12" fill="#991b1b" font-weight="800">PERNIKAHAN TERLARANG DALAM ISLAM</text><text x="130" y="52" text-anchor="middle" font-size="11.5" fill="#7f1d1d" font-weight="700">🚫 Nikah Mut'ah (Kawin Kontrak)</text><text x="130" y="74" text-anchor="middle" font-size="11.5" fill="#7f1d1d" font-weight="700">🚫 Nikah Muhallil (Rekayasa Talak 3)</text><text x="130" y="96" text-anchor="middle" font-size="11.5" fill="#7f1d1d" font-weight="700">🚫 Nikah Syighar (Tukar Menukar Tanpa Mahar)</text></svg>`,
+    uu: `<svg class="dg" viewBox="0 0 260 130"><rect width="260" height="130" rx="10" fill="#e0f2fe"/><text x="130" y="30" text-anchor="middle" font-size="12" fill="#0d2b52" font-weight="800">UU NO. 16 TAHUN 2019 (PERKAWINAN)</text><rect x="35" y="45" width="190" height="44" rx="8" fill="#1d4ed8"/><text x="130" y="72" text-anchor="middle" font-size="16" fill="#fff" font-weight="800">Usia Minimal: 19 Tahun</text><text x="130" y="110" text-anchor="middle" font-size="11" fill="#0d2b52" font-weight="700">Berlaku bagi Calon Pria &amp; Wanita</text></svg>`,
+    iddah: `<svg class="dg" viewBox="0 0 260 130"><rect width="260" height="130" rx="10" fill="#dbeafe"/><text x="130" y="24" text-anchor="middle" font-size="12" fill="#0d2b52" font-weight="800">KETENTUAN MASA IDDAH</text><text x="130" y="50" text-anchor="middle" font-size="11" fill="#102a22" font-weight="700">• Cerai Hidup (Haid): 3 Kali Suci (Quru')</text><text x="130" y="72" text-anchor="middle" font-size="11" fill="#102a22" font-weight="700">• Ditinggal Wafat: 4 Bulan 10 Hari</text><text x="130" y="94" text-anchor="middle" font-size="11" fill="#102a22" font-weight="700">• Kondisi Hamil: Sampai Melahirkan</text></svg>`,
+    talak: `<svg class="dg" viewBox="0 0 260 130"><rect width="260" height="130" rx="10" fill="#eff6ff"/><text x="130" y="26" text-anchor="middle" font-size="12" fill="#0d2b52" font-weight="800">JENIS TALAK &amp; RUJUK</text><rect x="20" y="40" width="220" height="34" rx="6" fill="#1d4ed8"/><text x="130" y="61" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">Talak Raj'i (1 &amp; 2): Boleh Rujuk di Masa Iddah</text><rect x="20" y="82" width="220" height="34" rx="6" fill="#0d2b52"/><text x="130" y="103" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">Talak Ba'in Kubra (3): Tidak Boleh Rujuk Langsung</text></svg>`
+  };
+  return map[type] || map.sakinah;
+}
+
+/* ================= LOGIKA GAMEPLAY & DRAG-DROP ================= */
+let curLv = 0, qIdx = 0, score = 0, timeLeft = 90, timer = null;
+let results = [], shuffledOpts = [], pickedIdx = null;
+
+function startLevel(idx){
+  beep('click');
+  curLv = idx; qIdx = 0; score = 0; timeLeft = 90;
+  results = Array(LEVELS[idx].qs.length).fill(null);
+  const lv = LEVELS[idx];
+
+  document.getElementById("g-ban").style.background = `linear-gradient(135deg, ${lv.color}, #0d2b52)`;
+  document.getElementById("g-lv").textContent = `POS ${idx+1} / 5`;
+  document.getElementById("g-tt").textContent = lv.title;
+  document.getElementById("g-sub").textContent = lv.sub;
+  document.getElementById("g-sc").textContent = "0";
+  document.getElementById("g-tm").textContent = timeLeft;
+
+  show("s-g");
+  loadQuestion();
+
+  if(timer) clearInterval(timer);
+  timer = setInterval(() => {
+    timeLeft--;
+    document.getElementById("g-tm").textContent = timeLeft;
+    const pct = Math.max(0, (timeLeft / 90) * 100);
+    document.getElementById("tfill").style.width = pct + "%";
+    document.getElementById("tbar").className = "bar" + (timeLeft <= 20 ? " low" : "");
+    if(timeLeft <= 0){
+      clearInterval(timer); timer = null;
+      finishLevel(true);
+    }
+  }, 1000);
+}
+
+function loadQuestion(){
+  const lv = LEVELS[curLv];
+  const q = lv.qs[qIdx];
+  pickedIdx = null;
+
+  const dots = document.getElementById("dots");
+  dots.innerHTML = results.map((r, i) => {
+    let cls = i === qIdx ? "cur" : (r === true ? "ok" : (r === false ? "no" : ""));
+    return `<span class="${cls}"></span>`;
+  }).join("");
+
+  document.getElementById("q-no").textContent = `Misi ${qIdx+1} / ${lv.qs.length}`;
+  document.getElementById("q-tx").textContent = q.t;
+  document.getElementById("q-dg").innerHTML = getDiagram(q.d);
+
+  shuffledOpts = q.o.map((txt, origIdx) => ({txt, isCorrect: origIdx === q.a}))
+                    .sort(() => Math.random() - 0.5);
+
+  const slot = document.getElementById("slot");
+  slot.innerHTML = "Seret kartu jawaban ke sini atau klik pilihan di kanan";
+  slot.classList.remove("ov");
+  document.getElementById("b-cek").disabled = true;
+
+  const optsDiv = document.getElementById("opts");
+  optsDiv.innerHTML = "";
+  shuffledOpts.forEach((op, idx) => {
+    const c = document.createElement("button");
+    c.className = "card";
+    c.draggable = true;
+    c.textContent = op.txt;
+    c.id = "opt-" + idx;
+    c.onclick = () => selectOption(idx);
+    c.ondragstart = (e) => { e.dataTransfer.setData("text/plain", idx); };
+    optsDiv.appendChild(c);
+  });
+
+  slot.ondragover = (e) => { e.preventDefault(); slot.classList.add("ov"); };
+  slot.ondragleave = () => slot.classList.remove("ov");
+  slot.ondrop = (e) => {
+    e.preventDefault(); slot.classList.remove("ov");
+    const idx = parseInt(e.dataTransfer.getData("text/plain"), 10);
+    if(!isNaN(idx)) selectOption(idx);
+  };
+}
+
+function selectOption(idx){
+  beep('click');
+  pickedIdx = idx;
+  document.querySelectorAll(".card").forEach((el, i) => el.classList.toggle("used", i === idx));
+  const slot = document.getElementById("slot");
+  slot.innerHTML = `<b>${shuffledOpts[idx].txt}</b>`;
+  document.getElementById("b-cek").disabled = false;
+}
+
+function clearSlot(){
+  if(pickedIdx === null) return;
+  beep('click');
+  pickedIdx = null;
+  document.querySelectorAll(".card").forEach(el => el.classList.remove("used"));
+  document.getElementById("slot").innerHTML = "Seret kartu jawaban ke sini atau klik pilihan di kanan";
+  document.getElementById("b-cek").disabled = true;
+}
+
+function checkAns(){
+  if(pickedIdx === null) return;
+  const q = LEVELS[curLv].qs[qIdx];
+  const isOk = shuffledOpts[pickedIdx].isCorrect;
+  results[qIdx] = isOk;
+
+  if(isOk){
+    score += 20;
+    document.getElementById("g-sc").textContent = score;
+    beep('ok');
+  } else {
+    beep('no');
+  }
+
+  const correctText = q.o[q.a];
+  openModal(`
+    <h2>${isOk ? "✅ MasyaAllah, Jawaban Tepat!" : "❌ Kurang Tepat, Mari Belajar!"}</h2>
+    <div class="res ${isOk ? "ok" : "no"}">
+      ${isOk ? "Kamu memperoleh +20 poin!" : `Jawaban yang benar: <b>${correctText}</b>`}
+    </div>
+    <div class="paper" style="margin:12px 0">
+      <b>💡 Pembahasan Fikih Munakahat:</b>
+      <p style="margin:6px 0 0">${q.e}</p>
+    </div>
+    <div style="text-align:right">
+      <button class="btn g" onclick="nextQuestion()">${qIdx + 1 < LEVELS[curLv].qs.length ? "Misi Berikutnya ▶" : "Lihat Hasil Pos 🏆"}</button>
+    </div>
+  `);
+}
+
+function nextQuestion(){
+  closeModal();
+  qIdx++;
+  if(qIdx < LEVELS[curLv].qs.length){
+    loadQuestion();
+  } else {
+    if(timer){ clearInterval(timer); timer = null; }
+    finishLevel(false);
+  }
+}
+
+function quitLevel(){
+  if(confirm("Keluar dari pos ini? Progres misi di pos ini belum tersimpan.")){
+    goMap();
+  }
+}
+
+/* ================= PENYELESAIAN POS & HADIAH ================= */
+function finishLevel(timeout){
+  const bonus = timeout ? 0 : Math.floor(timeLeft / 3);
+  const totalScore = score + bonus;
+  const correctCnt = results.filter(r => r === true).length;
+  const earnedStars = correctCnt === 5 ? 3 : (correctCnt >= 3 ? 2 : (correctCnt >= 1 ? 1 : 0));
+
+  if(earnedStars > st.stars[curLv]) st.stars[curLv] = earnedStars;
+  if(totalScore > st.scores[curLv]) st.scores[curLv] = totalScore;
+  save();
+
+  if(earnedStars > 0){ beep('win'); launchConfetti(); }
+
+  const starVisual = "★".repeat(earnedStars) + "☆".repeat(3 - earnedStars);
+  openModal(`
+    <div style="text-align:center">
+      <h2>${timeout ? "⏰ Waktu Habis!" : `🎉 Pos ${curLv+1} Selesai!`}</h2>
+      <p>${LEVELS[curLv].title}</p>
+      <div class="big stars" style="margin:6px 0">${starVisual}</div>
+      <div class="paper" style="margin:12px 0;text-align:left">
+        <div class="row"><span>Jawaban Benar:</span><span>${correctCnt} / 5 Misi</span></div>
+        <div class="row"><span>Skor Misi:</span><span>${score} Poin</span></div>
+        <div class="row"><span>Bonus Kecepatan Waktu:</span><span>+${bonus} Poin</span></div>
+        <hr style="border:1px dashed #2b6cb0">
+        <div class="row" style="font-size:16px;color:#0d2b52"><span>Total Skor Akhir:</span><span>${totalScore} Poin</span></div>
+      </div>
+      ${earnedStars > 0 ? `<p>🎁 Klik kotak hadiah di bawah untuk membuka hikmah!</p><button class="gift" onclick="openGift(this)">🎁</button><div id="gift-msg"></div>` : `<p>Ayo ulangi pos ini untuk meraih minimal 1 bintang agar pos berikutnya terbuka!</p>`}
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap">
+        <button class="ghost" onclick="closeModal();startLevel(${curLv})">↻ Ulangi Pos</button>
+        <button class="btn g" onclick="closeModal();goMap()">Lanjut ke Peta 🗺️</button>
+      </div>
+    </div>
+  `);
+}
+
+function openGift(el){
+  beep('win');
+  el.style.display = "none";
+  const quotes = [
+    "“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu istri-istri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya.” (QS. Ar-Rum: 21)",
+    "“Nikah itu sunnahku, barang siapa yang tidak suka dengan sunnahku maka ia bukan termasuk golonganku.” (HR. Bukhari & Muslim)",
+    "“Apabila seorang hamba menikah, maka sungguh ia telah menyempurnakan separuh agamanya.” (HR. Baihaqi)",
+    "“Wanita-wanita yang ditalak hendaklah menahan diri (menunggu) tiga kali quru'.” (QS. Al-Baqarah: 228)",
+    "“Sebaik-baik kalian adalah yang paling baik terhadap keluarganya, dan aku adalah orang yang paling baik di antara kalian terhadap keluargaku.” (HR. Tirmidzi)"
+  ];
+  document.getElementById("gift-msg").innerHTML = `<div class="paper rw" style="background:#f8fcff;border-color:#16a34a"><b>📜 Mutiara Hikmah Munakahat:</b><p style="font-style:italic;margin:6px 0 0">${quotes[curLv]}</p></div>`;
+}
+
+function launchConfetti(){
+  const wrap = document.createElement("div");
+  wrap.className = "cf";
+  const cols = ["#38bdf8","#4ade80","#2563eb","#fde047","#818cf8"];
+  for(let i=0;i<45;i++){
+    const el = document.createElement("i");
+    el.style.cssText = `left:${Math.random()*100}vw;width:${6+Math.random()*7}px;height:${10+Math.random()*10}px;background:${cols[i%cols.length]};animation-duration:${2+Math.random()*2}s;--r:${360+Math.random()*360}deg`;
+    wrap.appendChild(el);
+  }
+  document.body.appendChild(wrap);
+  setTimeout(()=>wrap.remove(), 4200);
+}
+
+/* ================= MENU MODAL ================= */
+function openModal(html, isDev=false){
+  const box = document.getElementById("box");
+  box.className = "wood" + (isDev ? " devbox" : "");
+  box.innerHTML = html;
+  document.getElementById("modal").classList.remove("hidden");
+}
+function closeModal(){ document.getElementById("modal").classList.add("hidden"); }
+
+function info(tab){
+  beep('click');
+  if(tab === 'cp'){
+    openModal(`
+      <h2>🎯 Capaian &amp; Tujuan Pembelajaran</h2>
+      <div class="paper">
+        <h3>Identitas Mata Pelajaran</h3>
+        <ul>
+          <li><b>Mata Pelajaran:</b> Pendidikan Agama Islam dan Budi Pekerti</li>
+          <li><b>Fase / Jenjang:</b> Fase F (Kelas XI / XII SMA/SMK)</li>
+          <li><b>Elemen / Topik:</b> Fikih — Ketentuan Pernikahan dalam Islam (Munakahat)</li>
+        </ul>
+        <h3>Capaian Pembelajaran (CP)</h3>
+        <p>Peserta didik mampu memahami ketentuan munakahat (pernikahan dalam Islam), menganalisis dalil naqli, rukun, syarat, mahram, larangan pernikahan, serta hikmah membangun keluarga sakinah, mawaddah, wa rahmah sesuai syariat Islam dan regulasi di Indonesia.</p>
+        <h3>Tujuan Pembelajaran (TP)</h3>
+        <ul>
+          <li><b>TP 1:</b> Menjelaskan ketentuan pernikahan, dalil naqli, khitbah, dan batas usia pernikahan.</li>
+          <li><b>TP 2:</b> Menguraikan 5 rukun nikah, urutan wali nasab, syarat saksi, dan kategori mahram.</li>
+          <li><b>TP 3:</b> Menganalisis 5 hukum pernikahan, bentuk pernikahan terlarang, serta jenis talak dan rujuk.</li>
+          <li><b>TP 4:</b> Menjelaskan ketentuan masa iddah, mahar, dan nafkah mut'ah pasca perceraian.</li>
+          <li><b>TP 5:</b> Mengimplementasikan hak dan kewajiban suami istri serta hikmah membangun keluarga sakinah.</li>
+        </ul>
+      </div>
+      <div style="text-align:right;margin-top:12px"><button class="btn" onclick="closeModal()">Tutup</button></div>
+    `);
+  } else if(tab === 'pt'){
+    openModal(`
+      <h2>📖 Panduan Bermain PAI_Keren</h2>
+      <div class="paper">
+        <ul>
+          <li><b>1. Registrasi:</b> Masukkan Nama Lengkap dan Kelasmu di halaman awal untuk pencatatan skor &amp; sertifikat.</li>
+          <li><b>2. Jelajahi 5 Pos:</b> Selesaikan pos secara berurutan mulai dari Pos 1 hingga Pos 5 di Peta Wilayah.</li>
+          <li><b>3. Misi Interaktif:</b> Setiap pos terdiri atas 5 studi kasus/pertanyaan berbatas waktu <b>90 detik</b>. Seret (<i>drag &amp; drop</i>) atau klik kartu jawaban ke kotak jawaban, lalu klik <b>Periksa Jawaban</b>.</li>
+          <li><b>4. Bintang &amp; Sertifikat:</b> Raih minimal 1 bintang untuk membuka pos berikutnya. Tuntaskan ke-5 pos (maksimal 15 bintang) untuk mencetak <b>Sertifikat Kelulusan</b>.</li>
+        </ul>
+      </div>
+      <div style="text-align:right;margin-top:12px"><button class="btn" onclick="closeModal()">Mengerti 👍🏼</button></div>
+    `);
+  } else if(tab === 'mt'){
+    openModal(`
+      <h2>🕌 Ringkasan Materi Munakahat</h2>
+      <div class="paper">
+        <h3>1. Ketentuan &amp; Hukum Nikah</h3>
+        <p>Nikah adalah akad suci (<i>mitsaqan ghalizha</i>) yang menghalalkan pergaulan antara laki-laki dan perempuan bukan mahram. Hukumnya terbagi lima: <b>Wajib</b> (mampu &amp; takut zina), <b>Sunnah</b> (mampu &amp; mampu menahan diri), <b>Mubah</b> (tidak ada dorongan/halangan), <b>Makruh</b> (belum mampu nafkah), dan <b>Haram</b> (berniat menzalimi pasangan).</p>
+        <h3>2. Rukun, Syarat, &amp; Mahram</h3>
+        <p>Lima rukun nikah: (1) Calon suami, (2) Calon istri, (3) Wali nikah (ayah, kakek, saudara laki-laki sekandung, seayah, dst.), (4) Dua saksi laki-laki adil, dan (5) Ijab &amp; Qabul. Mahram <i>muabbad</i> (selamanya) disebabkan nasab, persusuan (<i>radha'ah</i>), dan pernikahan (<i>mushaharah</i>).</p>
+        <h3>3. Talak, Iddah, Mahar, &amp; Mut'ah</h3>
+        <p>Talak 1 &amp; 2 (<i>Raj'i</i>) boleh dirujuk dalam masa iddah. Masa iddah cerai hidup adalah 3 kali suci (<i>quru'</i>), ditinggal wafat <b>4 bulan 10 hari</b>, dan kondisi hamil sampai melahirkan. Suami wajib memberi <b>Mahar</b> sebagai hak penuh istri.</p>
+        <h3>4. Keluarga Sakinah &amp; Regulasi UU</h3>
+        <p>Suami istri wajib bergaul secara ma'ruf (<i>mu'asyarah bil ma'ruf</i>). Menurut UU No. 16 Tahun 2019, usia minimal menikah di Indonesia adalah <b>19 tahun</b> bagi pria dan wanita.</p>
+      </div>
+      <div style="text-align:right;margin-top:12px"><button class="btn" onclick="closeModal()">Tutup</button></div>
+    `);
+  } else if(tab === 'pg'){
+    openModal(`
+      <div class="dev">
+        <span class="tag">PROFIL PENGEMBANG MEDIA</span>
+        <div class="av">
+          <img src="pengembang.jpg" alt="Foto Pengembang" style="width:100%;height:100%;object-fit:cover;object-position:center top" onerror="this.parentElement.innerHTML='🕌'">
+        </div>
+        <h3>Dirlan, S.PdI., M.Si.</h3>
+        <div class="rl">Guru PAI &amp; Budi Pekerti · SMAN 9 SIDENRENG RAPPANG</div>
+        <div class="tg">Pengembang media pembelajaran interaktif <b>PAI_Keren</b> untuk mendukung pembelajaran PAI &amp; Budi Pekerti Fase F (Munakahat) yang menyenangkan.</div>
+        <div style="margin-top:14px"><button class="ghost" onclick="closeModal()">Tutup</button></div>
+      </div>
+    `, true);
+  }
+}
+
+function cert(){
+  beep('click');
+  const u = st.user || {name:"Peserta Didik", kelas:"Fase F", date: new Date().toLocaleDateString("id-ID")};
+  const totStars = st.stars.reduce((a,b)=>a+b,0);
+  const totScore = st.scores.reduce((a,b)=>a+b,0);
+  const doneCnt = st.stars.filter(s=>s>0).length;
+
+  if(doneCnt < 5){
+    openModal(`
+      <h2>🏆 Sertifikat Kelulusan</h2>
+      <div class="paper">
+        <p>Kamu baru menyelesaikan <b>${doneCnt} dari 5 Pos</b> petualangan Munakahat.</p>
+        <p>Selesaikan seluruh 5 pos di Peta Wilayah untuk membuka dan mengunduh Sertifikat Kelulusan resmimu!</p>
+      </div>
+      <div style="text-align:right;margin-top:12px"><button class="btn" onclick="closeModal()">Siap Lanjutkan!</button></div>
+    `);
+    return;
+  }
+
+  const svgCert = `
+  <svg id="cert-svg" viewBox="0 0 800 540" xmlns="http://www.w3.org/2000/svg">
+    <rect width="800" height="540" fill="#f8fcff"/>
+    <rect x="18" y="18" width="764" height="504" rx="16" fill="none" stroke="#0d2b52" stroke-width="6"/>
+    <rect x="28" y="28" width="744" height="484" rx="12" fill="none" stroke="#2563eb" stroke-width="3" stroke-dasharray="10 6"/>
+    <text x="400" y="82" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="16" fill="#1d4ed8" letter-spacing="3">SERTIFIKAT KELULUSAN PEMBELAJARAN</text>
+    <text x="400" y="126" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="38" fill="#0d2b52">PAI_Keren: Munakahat</text>
+    <text x="400" y="165" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#334155">Diberikan dengan bangga kepada:</text>
+    <text x="400" y="218" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="34" fill="#15803d">${u.name}</text>
+    <line x1="200" y1="232" x2="600" y2="232" stroke="#2563eb" stroke-width="2"/>
+    <text x="400" y="262" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0d2b52">Kelas / Fase: ${u.kelas}</text>
+    <text x="400" y="305" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1e293b">Telah menuntaskan seluruh 5 Pos Pendidikan Agama Islam dan Budi Pekerti Fase F</text>
+    <text x="400" y="328" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1d4ed8">Topik: Ketentuan Pernikahan dalam Islam (Munakahat)</text>
+    <rect x="220" y="352" width="360" height="54" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+    <text x="400" y="385" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="20" fill="#0d2b52">⭐ ${totStars}/15 Bintang  ·  Total Skor: ${totScore}</text>
+    <text x="400" y="455" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#334155">Diterbitkan pada ${u.date} · SMAN 9 Sidenreng Rappang</text>
+    <text x="400" y="482" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="15" fill="#15803d">Barakallahu Fiikum — Semoga Menjadi Generasi Sakinah</text>
+  </svg>`;
+
+  openModal(`
+    <h2>🏆 Sertifikat Kelulusanmu</h2>
+    <div class="cw">${svgCert}</div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap">
+      <button class="ghost" onclick="closeModal()">Tutup</button>
+      <button class="btn g" onclick="downloadCert()">Unduh Sertifikat (PNG) ⬇</button>
+    </div>
+  `, true);
+}
+
+function downloadCert(){
+  const svg = document.getElementById("cert-svg");
+  const xml = new XMLSerializer().serializeToString(svg);
+  const img = new Image();
+  img.onload = () => {
+    const cv = document.createElement("canvas");
+    cv.width = 1600; cv.height = 1080;
+    const ctx = cv.getContext("2d");
+    ctx.drawImage(img, 0, 0, 1600, 1080);
+    const a = document.createElement("a");
+    a.download = `Sertifikat_PAI Keren_${(st.user?.name||"Siswa").replace(/\s+/g,"_")}.png`;
+    a.href = cv.toDataURL("image/png");
+    a.click();
+  };
+  img.src = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(xml)));
+}
+
+function rekap(){
+  beep('click');
+  const u = st.user || {name:"-", kelas:"-"};
+  const totStars = st.stars.reduce((a,b)=>a+b,0);
+  const totScore = st.scores.reduce((a,b)=>a+b,0);
+  const rows = LEVELS.map((lv, i) => `
+    <tr>
+      <td>Pos ${i+1}: ${lv.title}</td>
+      <td>${st.stars[i]} / 3 ⭐</td>
+      <td>${st.scores[i]}</td>
+    </tr>
+  `).join("");
+
+  const csvText = `Nama,Kelas,Pos 1,Pos 2,Pos 3,Pos 4,Pos 5,Total Bintang,Total Skor\n"${u.name}","${u.kelas}",${st.scores.join(",")},${totStars},${totScore}`;
+
+  openModal(`
+    <h2>📊 Rekap Hasil Belajar</h2>
+    <div class="paper">
+      <p><b>Nama:</b> ${u.name} &nbsp;|&nbsp; <b>Kelas:</b> ${u.kelas}</p>
+      <table>
+        <thead><tr><th>Wilayah / Pos Munakahat</th><th>Bintang</th><th>Skor Tertinggi</th></tr></thead>
+        <tbody>${rows}</tbody>
+        <tfoot><tr><th>Total Keseluruhan</th><th>${totStars} / 15 ⭐</th><th>${totScore}</th></tr></tfoot>
+      </table>
+      <h3>Salin Laporan (Format CSV untuk Guru)</h3>
+      <textarea readonly onclick="this.select()">${csvText}</textarea>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:space-between;margin-top:12px">
+      <button class="ghost" style="background:#d64545;border-color:#991b1b" onclick="resetAll()">Reset Data</button>
+      <button class="btn" onclick="closeModal()">Tutup</button>
+    </div>
+  `);
+}
+
+function resetAll(){
+  if(confirm("Hapus seluruh progres nilai dan bintang di perangkat ini?")){
+    localStorage.removeItem(KEY);
+    location.reload();
+  }
+}
+
+/* ================= INISIALISASI AWAL ================= */
+if(st.user){
+  document.getElementById("in-n").value = st.user.name;
+  document.getElementById("in-k").value = st.user.kelas;
+  renderMap();
+  show("s-m");
+}
+</script>
+</body>
+</html>
